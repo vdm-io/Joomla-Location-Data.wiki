@@ -67,7 +67,7 @@ public static function getPublicCurrency()
 {
 	if ('set' === self::$publicCurrency)
 	{
-			// get this location data
+		// get this location data
 		$locationData = self::getLocationdata();
 		// check if we have location data
 		if (self::checkArray($locationData) && isset($locationData['CURRENCY_CODE_THREE']))
