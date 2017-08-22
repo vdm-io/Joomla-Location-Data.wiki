@@ -51,4 +51,35 @@ public static function getExchangeRate($from, $fromValue, $to = 'USD')
 	return false;
 }
 ```
-Really a powerful tool.
+## Really a powerful tool.
+
+You can detect the public visitors currency
+```
+/**
+* 	the public currency
+**/
+protected static $publicCurrency = 'set';
+
+/**
+* 	set the public/default currency
+**/
+public static function getPublicCurrency()
+{
+	if ('set' === self::$publicCurrency)
+	{
+			// get this location data
+		$locationData = self::getLocationdata();
+		// check if we have location data
+		if (self::checkArray($locationData) && isset($locationData['CURRENCY_CODE_THREE']))
+		{
+			self::$publicCurrency = $locationData['CURRENCY_CODE_THREE'];
+		}
+		else
+		{
+			// fall over to your component default currency
+			self::$publicCurrency = JComponentHelper::getParams('com_[[[component]]]')->get('currency', 'USD');
+		}
+	}
+	return self::$publicCurrency;
+}
+```
