@@ -1,0 +1,1 @@
+ ![Location Data image](https://raw.githubusercontent.com/vdm-io/Joomla-Location-Data/master/admin/assets/images/vdm-component.jpg "The Location Data")
